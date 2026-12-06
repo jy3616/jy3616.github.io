@@ -112,26 +112,18 @@
     .logo-cbs { height: 30px; }
     .logo-stern { height: 32px; }
     .profile-photo { display: block; width: 176px; height: 176px; border-radius: 50%; object-fit: cover; margin: 0 auto 20px; border: 5px solid white; box-shadow: 0 0 0 1px var(--line), var(--shadow); }
-    .project { display: grid; grid-template-columns: 1.1fr .9fr; border: 1px solid var(--line); border-radius: 14px; background: white; overflow: hidden; }
-    .project-main { padding: 28px; }
-    .project-main h3 { margin: 0; font-size: 1.35rem; }
-    .project-main p { color: #354453; }
-    .project-main ul { margin: 0 0 22px; padding-left: 20px; }
-    .project-main li { padding: 4px 0; color: #354453; }
-    .project-main li::marker { color: var(--blue); }
-    .project-side { padding: 28px; background: var(--wash); border-left: 1px solid var(--line); }
-    .project-side h4 { margin: 0 0 10px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    .project-side dl { margin: 0; display: grid; gap: 14px; }
-    .project-side dt { font-weight: 800; font-size: .92rem; }
-    .project-side dd { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
-    .mini-projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
-    .mini-project { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; background: white; padding: 24px; }
-    .mini-project h3 { margin: 0; font-size: 1.15rem; }
-    .mini-project p { margin: 10px 0 14px; color: #354453; font-size: .95rem; }
-    .mini-project .tag-list { margin: 0 0 18px; }
-    .mini-project .tag { font-size: .8rem; padding: 5px 10px; }
-    .mini-project .text-link { margin-top: auto; color: var(--blue); font-weight: 800; text-decoration: none; }
-    .mini-project .text-link:hover { text-decoration: underline; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 14px; background: white; padding: 26px; }
+    @supports (grid-template-rows: subgrid) {
+      .projects-grid { grid-auto-rows: auto; }
+      .project-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+    }
+    .project-card h3 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+    .project-card p { margin: 10px 0 16px; color: #354453; font-size: .95rem; }
+    .project-card .tag-list { margin: 0 0 20px; align-content: start; }
+    .project-card .tag { font-size: .8rem; padding: 5px 10px; }
+    .project-card .text-link { margin-top: auto; align-self: end; justify-self: start; color: var(--blue); font-weight: 800; text-decoration: none; }
+    .project-card .text-link:hover { text-decoration: underline; }
     .profile-links { display: grid; gap: 9px; }
     .profile-links a { padding: 10px 12px; border-radius: 8px; background: var(--wash); text-decoration: none; font-weight: 750; }
     .profile-links a:hover { color: var(--blue); }
@@ -140,14 +132,15 @@
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
     .section-head h2 { margin: 6px 0 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -.035em; }
     .section-head p { max-width: 480px; margin: 0; color: var(--muted); }
-    .overview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .tile { min-height: 210px; border: 1px solid var(--line); border-radius: 14px; background: white; padding: 24px; }
+    .overview-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .tile { display: grid; grid-template-columns: auto 1fr; column-gap: 28px; align-items: center; border: 1px solid var(--line); border-radius: 14px; background: white; padding: 24px 28px; }
+    .tile-number { grid-row: span 2; }
     .tile-number { color: var(--blue); font-size: 2.1rem; font-weight: 850; line-height: 1; letter-spacing: -.04em; }
-    .tile h3 { margin: 14px 0 8px; font-size: 1.12rem; }
+    .tile h3 { margin: 0 0 4px; font-size: 1.12rem; align-self: end; }
     .tile p { margin: 0; color: var(--muted); font-size: .94rem; }
     .experience-list { display: grid; gap: 18px; }
     .experience { border: 1px solid var(--line); border-radius: 14px; background: white; overflow: hidden; }
-    .experience-header { padding: 22px 24px 18px; border-bottom: 1px solid var(--line); }
+    .experience-header { padding: 22px 24px; }
     .role-line { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: start; }
     .company-logo { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: white; }
     .company-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -155,9 +148,6 @@
     .org { margin-top: 3px; color: var(--blue); font-weight: 800; }
     .meta { color: var(--muted); font-size: .88rem; white-space: nowrap; }
     .description { margin: 8px 0 0; color: var(--muted); }
-    .experience ul { margin: 0; padding: 20px 44px 22px; }
-    .experience li { padding: 5px 0 5px 5px; color: #354453; }
-    .experience li::marker { color: var(--blue); }
     .education-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
     .education-card { border-top: 4px solid var(--blue); border-radius: 12px; background: white; box-shadow: var(--shadow); padding: 24px; }
     .edu-logo { display: flex; align-items: center; height: 32px; margin-bottom: 16px; }
@@ -218,8 +208,7 @@
       .profile-links { display: flex; flex-wrap: wrap; gap: 6px; }
       .profile-links a { padding: 6px 10px; font-size: .88rem; }
 
-      .overview-grid, .credentials-grid, .project, .mini-projects, .education-grid, .leadership-groups { grid-template-columns: 1fr; }
-      .project-side { border-left: 0; border-top: 1px solid var(--line); }
+      .overview-grid, .credentials-grid, .projects-grid, .education-grid, .leadership-groups { grid-template-columns: 1fr; }
       .role-line { grid-template-columns: auto 1fr; }
       .role-line .meta { grid-column: 2; }
       .meta { white-space: normal; }
@@ -231,7 +220,6 @@
       section { padding: 58px 0; }
       h1 { font-size: 3rem; }
       .section-head { align-items: start; flex-direction: column; }
-      .experience ul { padding-inline: 30px 22px; }
       .footer-inner { align-items: start; flex-direction: column; }
       .button { width: 100%; }
       .nav-links .button { width: auto; }
@@ -248,7 +236,7 @@
       .nav, .hero-actions { display: none; }
       .hero { padding: 20px 0; }
       section { padding: 28px 0; }
-      .experience, .education-card, .tile, .credential, .project { break-inside: avoid; box-shadow: none; }
+      .experience, .education-card, .tile, .credential, .project-card { break-inside: avoid; box-shadow: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -318,16 +306,6 @@
             <h3>Accounting</h3>
             <p>Senior tax experience serving banking, real estate, hospitality, construction, and partnership clients.</p>
           </article>
-          <article class="tile">
-            <div class="tile-number">30 Under 30</div>
-            <h3>Forbes Asia · 2022</h3>
-            <p>Industry, Manufacturing &amp; Energy. Co-founded PneuBots and built partnerships spanning Harvard, MIT, and The LEGO Paper Fellowships.</p>
-          </article>
-          <article class="tile">
-            <div class="tile-number">7</div>
-            <h3>South Korean patents</h3>
-            <p>Proprietary modular soft robotics platform recognized through education and design awards.</p>
-          </article>
         </div>
       </div>
     </section>
@@ -353,16 +331,6 @@
                 <div class="meta">Seoul, South Korea · 2022–Present</div>
               </div>
             </div>
-            <ul>
-              <li>Co-founded a soft robotics venture named to the 2022 Forbes 30 Under 30 Asia list in Industry, Manufacturing &amp; Energy.</li>
-              <li>Established a partnership with The LEGO Paper Fellowships via MIT Media Lab in 2025, securing organizational support.</li>
-              <li>Generated $4,400 in product revenue through a materials sale to the Bertoldi Group at Harvard for inflatable research projects.</li>
-              <li>Earned Red Dot, A’ Design, Core77, and IDEA recognition in Education, Teaching Aid and Content Design.</li>
-              <li>Secured South Korean patent approvals for seven proprietary modules, with U.S. approval pending.</li>
-              <li>Delivered workshops and guest lectures on TPU film applications for graduate students at Harvard GSD and MIT Media Lab.</li>
-              <li>Won $1,500 in grants, $10,000 in AWS credits, and $1,500 in support competing against 80+ startups at Harvard.</li>
-              <li>Awarded non-dilutive Spark Grants in Fall 2022 by Harvard Innovation Labs (i-Lab) for PneuBots ideas.</li>
-            </ul>
           </article>
 
           <article class="experience">
@@ -376,14 +344,6 @@
                 <div class="meta">New York, NY · 2022–2024</div>
               </div>
             </div>
-            <ul>
-              <li>Oversaw and reviewed U.S. tax compliance for book-to-tax items, including Forms 1065, Schedule K-1, and Forms 1120/1120-S.</li>
-              <li>Led 2022 tax busy-season training on the carried interest model for summer interns and new associates.</li>
-              <li>Applied ASC 740 guidance across engagements and finalized federal and state deferred-tax workpapers.</li>
-              <li>Led structured walkthroughs to integrate complex tax data into PwC’s digital compliance platform.</li>
-              <li>Drafted engagement letters and Statements of Work for tax provision mandates, including a $210,000 engagement.</li>
-              <li>Created control logs for engagement teams to manage deadlines across deals and entities.</li>
-            </ul>
           </article>
 
           <article class="experience">
@@ -397,12 +357,6 @@
                 <div class="meta">New York, NY · 2019–2021</div>
               </div>
             </div>
-            <ul>
-              <li>Prepared and analyzed 100+ Forms 1065, Schedule K-1, and book-to-tax adjustment workpapers.</li>
-              <li>Served as the Real Estate Tax department liaison in partner-level discussions on client development and community engagement.</li>
-              <li>Facilitated quarterly REIT testing for a portfolio of 24 investments using the EY REIT Suite tool and supervised junior staff.</li>
-              <li>Developed supplementary schedules for Forms 1065, Schedule K-1, and Form 8082 across partnership engagements.</li>
-            </ul>
           </article>
         </div>
       </div>
@@ -417,31 +371,19 @@
           </div>
           <p>Vibe-coded products built with Lovable, from a recruiting tool for classmates to everyday personal-finance apps.</p>
         </div>
-        <article class="project">
-          <div class="project-main">
+        <div class="projects-grid">
+          <article class="project-card">
             <h3>CBS Venture Capital Club Job Board</h3>
-            <div class="org">Vibe coding project</div>
-            <p>A job board of open venture capital, growth equity, and corporate venture capital roles for Columbia Business School MBA students. It is updated daily.</p>
-            <ul>
-              <li>Collects VC, growth equity, and CVC postings from public sources and links each one to the firm's own application page.</li>
-              <li>Lets students filter by role type, location, firm type, sector, fund stage, and MBA-specific roles.</li>
-              <li>Checks postings against employers' official careers pages and shows a last-verified date.</li>
-              <li>Includes student sign-in and a personal resume area.</li>
+            <p>A job board of open venture capital, growth equity, and corporate venture capital roles for Columbia Business School MBA students, updated daily.</p>
+            <ul class="tag-list">
+              <li class="tag">Daily updates</li>
+              <li class="tag">Role &amp; sector filters</li>
+              <li class="tag">Verified postings</li>
+              <li class="tag">Student sign-in</li>
             </ul>
-            <a class="button" href="https://cbs-vcc.lovable.app/" target="_blank" rel="noopener noreferrer">Visit the job board ↗</a>
-          </div>
-          <aside class="project-side" aria-label="Project details">
-            <h4>At a glance</h4>
-            <dl>
-              <div><dt>Audience</dt><dd>CBS MBA students recruiting for venture and growth roles</dd></div>
-              <div><dt>Coverage</dt><dd>VC, growth equity, and CVC internships and full-time roles</dd></div>
-              <div><dt>Approach</dt><dd>AI-assisted, no-code-first build</dd></div>
-              <div><dt>Live site</dt><dd><a href="https://cbs-vcc.lovable.app/" target="_blank" rel="noopener noreferrer">cbs-vcc.lovable.app</a></dd></div>
-            </dl>
-          </aside>
-        </article>
-        <div class="mini-projects">
-          <article class="mini-project">
+            <a class="text-link" href="https://cbs-vcc.lovable.app/" target="_blank" rel="noopener noreferrer">Open the app ↗</a>
+          </article>
+          <article class="project-card">
             <h3>Split the Check</h3>
             <p>A bill-splitting app for dividing checks with friends and keeping a history of every receipt.</p>
             <ul class="tag-list">
@@ -451,7 +393,7 @@
             </ul>
             <a class="text-link" href="https://round-up-the-tab.lovable.app/" target="_blank" rel="noopener noreferrer">Open the app ↗</a>
           </article>
-          <article class="mini-project">
+          <article class="project-card">
             <h3>SubTrack</h3>
             <p>A subscription tracker that shows total monthly and annual spend by category, plus what renews next, in one dashboard.</p>
             <ul class="tag-list">
@@ -462,7 +404,7 @@
             </ul>
             <a class="text-link" href="https://subcriptions-reminder.lovable.app/" target="_blank" rel="noopener noreferrer">Open the app ↗</a>
           </article>
-          <article class="mini-project">
+          <article class="project-card">
             <h3>Signalboard</h3>
             <p>A startup discovery board that ranks the hottest and newest startup launches by investor and community signals.</p>
             <ul class="tag-list">
@@ -510,12 +452,12 @@
                 <li class="tag"><span class="role-title">Academic Representative</span> · Cluster X</li>
                 <li class="tag"><span class="role-title">Treasurer</span> · Columbia University Korean Graduate Student Association</li>
                 <li class="tag"><span class="role-title">VP of Corporate Partnership &amp; Events</span> · Korean Business Association</li>
+                <li class="tag"><span class="role-title">VP of Careers</span> · Venture Capital Club</li>
               </ul>
               <h5>Member</h5>
               <ul class="tag-list">
                 <li class="tag">Columbia Entrepreneurs Organization</li>
                 <li class="tag">Summer Startup Track</li>
-                <li class="tag">Venture Capital Club</li>
                 <li class="tag">Wine Society</li>
               </ul>
             </div>
